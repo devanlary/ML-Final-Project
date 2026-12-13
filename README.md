@@ -38,11 +38,13 @@ jupyter nbconvert --to notebook --execute --inplace models.ipynb
 #   or: jupyter notebook models.ipynb  ->  Kernel > Restart & Run All
 ```
 
-A full run takes about 4 minutes on a 2-core machine. It regenerates every file in `results/` and `splits/`. All random seeds are fixed (`SEED = 42`), so a rerun reproduces the committed results to floating-point precision.
+A full run takes about 12 minutes on a 2-core machine (most of it is Experiments 2 and 3). It regenerates every file in `results/` and `splits/`. All random seeds are fixed (`SEED = 42`), so a rerun reproduces the committed results to floating-point precision.
 
 **Test set.** The held-out test split is sealed. `RUN_TEST = False` in the first code cell, so the final cell does not touch it. For the final report, set `RUN_TEST = True` once and rerun the last cell.
 
 Tested with: pandas 3.1.2, numpy 2.5.5, scikit-learn 1.10.0, scipy 1.18.1, matplotlib 3.11.2 (Python 3.13, clean virtual environment).
+
+**Comparing the two datasets.** The synthetic data (13.5% blockbusters, known generating process) serves as a control for the real TMDB data (22.5% blockbusters). Because the rates differ, raw F1 is not comparable across datasets. Experiments 2 and 3 therefore also report F1 relative to the always-positive score, PR-AUC lift over chance (1.0 = chance), and a shuffled-label control that shows what "no signal" looks like for each dataset.
 
 ## Repository layout
 
@@ -64,8 +66,9 @@ report/          LaTeX source for the final report (CVPR template)
 | 5. Real-data comparison (TMDB, transfer, pooled) | `tmdb_val.csv` |
 | 6. Preview of Experiment 2 | `exp2_preview_val.csv` |
 | Experiment 1: feature-set ablation, repeated CV | `exp1_ablation_repeated_cv.csv` |
-| Experiment 2: corrupted features | `exp2_perturbations.csv`, `exp2_noise_curve.png` |
-| Experiment 3: time shift | `exp3_time_shift.csv` |
+| Experiment 2: corrupted features (synthetic and TMDB; logistic regression, decision tree, random forest) | `exp2_perturbations.csv`, `exp2_noise_curve.png` |
+| Control: shuffled labels (synthetic and TMDB; same three models) | `control_label_shuffle.csv` |
+| Experiment 3: time shift (synthetic and TMDB; same three models) | `exp3_time_shift.csv` |
 | 7. Sealed test evaluation | printed in the notebook only (not saved to a file) |
 
 ## Who is responsible for what
