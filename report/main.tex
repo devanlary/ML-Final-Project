@@ -1,0 +1,44 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage{cvpr}
+
+\input{preamble}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+%%%%%%%%% TITLE
+\title{Predicting Blockbusters: How Models Predict the Success of a Movie}
+
+%%%%%%%%% AUTHORS
+\author{Devan Lary\\
+{\tt\small laryd@bc.edu}
+\and
+Cherlin Polanco\\
+{\tt\small polancoc@bc.edu}
+\and
+Zhaoying Wu\\
+{\tt\small wuzha@bc.edu}
+}
+
+\begin{document}
+\maketitle
+
+%%%%%%%%% BODY 
+\input{sec/0_abstract}
+\input{sec/1_intro}
+\input{sec/2_related}
+\input{sec/3_method}
+\input{sec/4_experiments}
+\input{sec/5_conclusion}
+
+%%%%%%%%% CONTRIBUTIONS
+\input{sec/6_contribution}
+
+%%%%%%%%% REFERENCES
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+
+\end{document}
