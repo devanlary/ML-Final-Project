@@ -71,11 +71,21 @@ report/          LaTeX source for the final report (CVPR template)
 | Experiment 3: time shift (synthetic and TMDB; same three models) | `exp3_time_shift.csv` |
 | 7. Sealed test evaluation | printed in the notebook only (not saved to a file) |
 
-## Who is responsible for what
+## Contributions
+Work distribution 
 
-| Area | Files / notebook sections | Owner |
-|---|---|---|
-| Data loading, preprocessing, joining datasets | `DATA/`, `splits/`; Section 1, TMDB harmonization and pooled training in Section 5 | Devan Lary |
-| Baselines and Experiment 1 | Sections 2 and 3; `results/baseline_*`, `results/ablation_*`, `results/exp1_*` | Cherlin Polanco |
-| Failure analysis and Experiment 2 preview | Sections 4 and 6; `results/exp2_preview_val.csv` | Zhaoying Wu |
-| Experiments 2 and 3 (full), sealed test run, final report | Experiment 2 and 3 sections, Section 7, `report/` | TODO: confirm assignment before submitting |
+Devan Lary: Baseline and Experiment 1
+
+Cherlin Polanco: Data/preprocessing and Experiment 2
+
+Alex Wu: Splits/stratification/model selection and Experiment 3
+
+Report Work Distribution
+
+Devan Lary: Data/preprocessing, splits, metrics and hyperparameters, baseline, experiment 1
+
+Cherlin Polanco: Related work, method, experiment 2, conclusion
+
+Alex Wu: Abstract, introduction, experiment 3
+
+AI assistance: Claude helped us in generating specific code segments in Python; all code is verified and compiled by us. Gemini is used in generating visual representations of the data. 
