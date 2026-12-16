@@ -80,5 +80,12 @@ Cherlin Polanco: Data/preprocessing and Experiment 2
 
 Alex Wu: Splits/stratification/model selection and Experiment 3
 
-Report Work Distribution (as described in sections)
+Report Work Distribution
+
+Devan Lary: Data/preprocessing, splits, metrics and hyperparameters, baseline, experiment 1
+
+Cherlin Polanco: Related work, method, experiment 2, conclusion
+
+Alex Wu: Abstract, introduction, experiment 3
+
 AI assistance: Claude helped us in generating specific code segments in Python; all code is verified and compiled by us. Gemini is used in generating visual representations of the data. 
