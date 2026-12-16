@@ -1,17 +1,50 @@
 \section{Method}
 \label{sec:method}
 
-\subsection{Problem Setup}
-\label{sec:method:setup}
+We approach the prediction of blockbuster movies as a binary classification problem, where a movie is classified as a blockbuster if its revenue exceeds both three times its budget and \$100 million. Our objective is to understand how effectively simple machine learning models can make this prediction using information available before a movie's release and how their performance changes when the information provided to them is altered or removed.
 
-\subsection{Baseline}
-\label{sec:method:baseline}
+\paragraph{Models.}
+Throughout our study, we evaluate logistic regression (LR), a decision tree (DT), a random forest (RF), and k-nearest neighbors (k-NN), with logistic regression serving as our original baseline. We chose these models because we wanted to determine whether increasing model complexity would meaningfully improve predictive performance or whether performance was primarily limited by the information available to our models. Hyperparameters are selected through 5-fold cross-validation on the training data using PR-AUC and remain fixed across the different conditions within our experiments. This allows us to better isolate the effects of modifying the input data without introducing additional differences through model tuning.
 
-\subsection{Comparison Models}
-\label{sec:method:models}
+\paragraph{Feature sets.}
+We divide our available features into four groups: pre-release features, pre-release and audience features, audience features alone, and outcome features. Our pre-release features consist of budget, genre, runtime, and release year, while our audience features consist of ratings, vote count, and popularity. Our outcome features include revenue, profit, and return on investment (ROI). Since our blockbuster label is determined using revenue and its relationship to budget, the inclusion of outcome features introduces deliberate data leakage. We include these features as a control to determine whether our models are capable of identifying blockbusters when the information necessary to make this classification is available.
 
-\subsection{Controlled Comparisons and Ablations}
-\label{sec:method:ablations}
+\paragraph{Comparison methods and controls.}
+To better understand the predictive capabilities of our models, we compare their performance against an all-positive dummy classifier that predicts every movie to be a blockbuster. We also use a shuffled-label control to evaluate how our models perform when the relationship between the input features and the target label is removed. Additionally, on synthetic data, we compare logistic regression against a regression-based approach that predicts log-revenue and applies our blockbuster classification rule to the predicted revenue. The purpose of this comparison is to determine whether the limited predictive performance of logistic regression is attributable to the model itself or to the limitations of our available features.
 
-% Figure or pseudocode where it helps.
+\paragraph{Experimental design.}
+Our first experiment compares predictive performance across the four feature sets to determine which types of information carry meaningful predictive information. Our second experiment considers how the reliability and availability of individual features affect predictive performance. Our third experiment investigates whether models trained on movies released in earlier years can effectively generalize to movies released in later years, comparing their performance against random splits of equivalent sizes.
 
+For our second experiment, we introduce multiplicative Gaussian noise to the budget feature using the following expression:
+\begin{equation}
+  B' = B \exp(\sigma\, s\, \epsilon),
+  \label{eq:noise}
+\end{equation}
+where $B$ represents the original budget, $s$ represents the standard deviation of log-budget in the training data, $\epsilon$ is sampled from a standard normal distribution, and $\sigma$ determines the severity of the noise. We evaluate four noise levels: 0.25, 0.5, 1, and 2. We also shuffle genre values across movies and individually remove genre and budget from our feature set.
+
+By comparing models exposed to corruption exclusively during evaluation against models exposed to corruption during both training and evaluation, we seek to understand whether introducing inaccuracies during training improves the ability of our models to make predictions when presented with similarly inaccurate information later on. Throughout our experiments, all preprocessing is fitted exclusively on the training data, and classification thresholds are selected using out-of-fold training predictions. These thresholds are then applied to held-out data without further adjustment. This ensures that information from the evaluation data does not influence our training process. Algorithm~\ref{alg:corrupt} summarizes how a single condition is evaluated.
+
+\begin{algorithm}[t]
+\caption{Evaluating one model under one corruption}
+\label{alg:corrupt}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Development dataset $D$, model $M$ with fixed hyperparameters, corruption $c$, corruption mode
+\For{repeat $r = 1$ to $3$}
+  \For{each stratified 5-fold split $(T, H)$ of $D$}
+    \If{mode $=$ train + eval}
+      \State $T' \gets \mathrm{corrupt}(T, c)$
+    \Else
+      \State $T' \gets T$
+    \EndIf
+    \State $H' \gets \mathrm{corrupt}(H, c)$
+    \State Fit preprocessing and model $M$ on $T'$
+    \State Obtain 5-fold out-of-fold predictions on $T'$
+    \State Select threshold $t$ that maximizes F1 on the out-of-fold training predictions
+    \State Evaluate $M$ on $H'$ using threshold $t$
+    \State Record F1, PR-AUC, and PR-AUC lift
+  \EndFor
+\EndFor
+\State Report the mean and standard deviation across 15 folds
+\end{algorithmic}
+\end{algorithm}
